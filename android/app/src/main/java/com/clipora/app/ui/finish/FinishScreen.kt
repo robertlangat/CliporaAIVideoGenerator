@@ -97,7 +97,7 @@ fun FinishScreen(projectId: String, onBack: () -> Unit) {
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(Unit) {
         var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status -> if (status == TextToSpeech.SUCCESS) { engine?.language = Locale.getDefault(); tts = engine } }
+        engine = TextToSpeech(context) { status -> if (status == TextToSpeech.SUCCESS) { engine?.setLanguage(Locale.getDefault()); tts = engine } }
         onDispose { engine?.stop(); engine?.shutdown() }
     }
     val storagePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

@@ -76,7 +76,8 @@ import kotlin.random.Random
 @Composable
 fun CharactersScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     val c = com.clipora.app.ui.appContainer()
-    val characters by c.projects.observeCharacters().collectAsState(initial = emptyList())
+    val characterFlow = remember(c) { c.projects.observeCharacters() }
+    val characters by characterFlow.collectAsState(initial = emptyList())
     Scaffold(
         topBar = { TopAppBar(title = { Text("Characters") }, navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } }) },
         floatingActionButton = { ExtendedFloatingActionButton(onClick = { onOpen("new") }, icon = { Icon(Icons.Filled.Add, null) }, text = { Text("New character") }) },
