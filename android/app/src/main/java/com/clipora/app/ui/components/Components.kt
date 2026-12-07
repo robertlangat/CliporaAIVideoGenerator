@@ -41,7 +41,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -151,7 +151,8 @@ fun connectivityFlow(context: Context) = callbackFlow {
 @Composable
 fun OfflineBanner(needsNetwork: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val online by produceState(initialValue = true, context) { connectivityFlow(context).collect { value = it } }
+    val onlineFlow = remember(context) { connectivityFlow(context) }
+    val online by onlineFlow.collectAsState(initial = true)
     if (!online && needsNetwork) {
         Surface(color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer, shape = MaterialTheme.shapes.medium, modifier = modifier.fillMaxWidth()) {
             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
