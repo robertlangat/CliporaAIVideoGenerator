@@ -5,6 +5,7 @@ series, cartoon stories and animated explainers — no camera or drawing skills 
 
 ```
 android/   Kotlin + Jetpack Compose app (Material 3, Room, Media3, WorkManager)
+ios/       Native SwiftUI app (iOS 17+), same features and backend — see docs/IOS.md
   core/    Pure-Kotlin domain module: storyboard builder, captions, pricing, prompts, templates
   app/     Android UI, local drafts, background sync, export/share, on-device demo mode
 backend/   FastAPI API + background worker (FFmpeg assembly), provider adapters (Runway, Demo)
@@ -71,8 +72,10 @@ server; the app never sees them.
 | App unit tests | `cd android && ./gradlew :app:testDebugUnitTest` |
 | **Debug APK** | `cd android && ./gradlew :app:assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk` |
 | **Signed App Bundle** | see [`docs/RELEASE.md`](docs/RELEASE.md) → `./gradlew :app:bundleRelease` |
+| **iOS app on your iPhone** | open `ios/Clipora.xcodeproj` in Xcode 16+ and follow [`docs/IOS.md`](docs/IOS.md) |
+| iOS unit tests | `xcodebuild test -project ios/Clipora.xcodeproj -scheme Clipora -destination 'platform=iOS Simulator,name=iPhone 16'` |
 
-CI (`.github/workflows/ci.yml`) runs the backend suite and builds the debug APK on every push.
+CI runs the backend suite, builds the debug APK (`ci.yml`) and builds + tests the iOS app on a simulator (`ios.yml`).
 
 ## Safety & privacy
 - Prompts, narration and captions pass a moderation check before any paid call; the provider applies its own.
