@@ -244,7 +244,7 @@ fun FinishScreen(projectId: String, onBack: () -> Unit) {
         AlertDialog(
             onDismissRequest = { editingCue = -1 },
             title = { Text("Edit caption") },
-            text = { OutlinedTextField(text, { text = it }, label = { Text("Caption text (leave empty to remove)") }) },
+            text = { OutlinedTextField(text, { text = it.take(200) }, label = { Text("Caption text (leave empty to remove)") }) },
             confirmButton = { TextButton(onClick = { vm.editCue(editingCue, text); editingCue = -1 }) { Text("Save") } },
             dismissButton = { TextButton(onClick = { editingCue = -1 }) { Text("Cancel") } },
         )

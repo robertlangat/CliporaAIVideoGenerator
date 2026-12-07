@@ -1,0 +1,15 @@
+# Local stack: API + worker sharing one SQLite database and media volume.
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["clipora-data:/app/data"]
+  worker:
+    build: .
+    env_file: .env
+    command: ["python", "-m", "clipora.worker"]
+    volumes: ["clipora-data:/app/data"]
+    restart: unless-stopped
+volumes:
+  clipora-data:

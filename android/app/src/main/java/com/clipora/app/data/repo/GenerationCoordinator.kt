@@ -174,10 +174,10 @@ class GenerationCoordinator(
         val style = com.clipora.core.model.StylePresets.byId(styleId)
         val wire = JobRequestDto(
             idempotencyKey = key, kind = JobKind.AVATAR.wire, projectId = "avatar-${character.id}", projectTitle = "Avatar: ${character.name}",
-            prompt = "@me as a reusable character: ${character.description}. ${style.promptFragment}. Full face, friendly expression, plain background.",
+            prompt = "@selfie as a reusable character: ${character.description}. ${style.promptFragment}. Full face, friendly expression, plain background.",
             aspectRatio = "1:1", likenessConsent = true, styleId = styleId,
         )
-        val request = LocalJobRequest(wire, references = listOf(LocalReference(selfiePath, "me", true, true)))
+        val request = LocalJobRequest(wire, references = listOf(LocalReference(selfiePath, "selfie", true, true)))
         val now = clock()
         val entity = newEntity(key, "avatar-${character.id}", JobKind.AVATAR, request, isDemo, now, characterId = character.id)
         db.jobs().insertIfAbsent(entity)

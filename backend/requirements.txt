@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+pydantic>=2.7,<3
+python-multipart>=0.0.9
+PyJWT>=2.8
+requests>=2.32
+# Optional: only needed when CLIPORA_STORAGE=s3
+boto3>=1.34
