@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Clipora</string>
+    <string name="channel_jobs_name">Video generation</string>
+    <string name="channel_jobs_desc">Tells you when a Clipora video is ready or needs attention.</string>
+</resources>

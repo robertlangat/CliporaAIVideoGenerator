@@ -1,0 +1,36 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
+google-services.json
+service-account*.json
+
+# --- Android / Gradle ---
+.gradle/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.idea/
+.idea/
+*.iml
+.DS_Store
+
+# --- Python backend ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+backend/data/
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
